@@ -41,7 +41,7 @@ Copy `.env.example` to `.env.local` for local testing. Set host build variables 
 | `NEXT_PUBLIC_SITE_URL` | Public HTTPS origin for canonical links, sitemap and social cards. |
 | `NEXT_PUBLIC_CONTACT_ENDPOINT` | Optional verified Formspree form URL. With an empty value, the form opens an email draft. |
 
-Use a new repository dedicated to this portfolio. Import it with the Next.js preset on Vercel, use `npm run build` and publish `out/`. Any static host that serves directory indexes, preserves trailing slashes and serves `404.html` for unknown paths can host the same output. Set the canonical host and rebuild after a domain change.
+Use a new repository dedicated to this portfolio. The checked-in Vercel configuration uses the Other preset to serve the static export from `out/`. Any static host that serves directory indexes, preserves trailing slashes and serves `404.html` for unknown paths can host the same output. Set the canonical host and rebuild after a domain change.
 
 For Formspree, verify the recipient address in the provider dashboard and configure spam filtering and domain restrictions before using the endpoint publicly. The portfolio sends submissions directly to the configured provider. Use a test inquiry to confirm inbox receipt for that configuration.
 
