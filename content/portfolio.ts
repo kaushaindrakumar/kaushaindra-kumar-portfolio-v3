@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Kaushaindra Kumar',
   title: 'Software Engineer',
-  description: 'I build reliable backend systems, distributed applications and intuitive web experiences using Java, Spring Boot and React.',
+  description: 'I’m a Java full stack developer with nearly three years of professional experience building Spring Boot REST APIs, React applications and Python-based AI workflows. I built and released NexusQueue, an open-source distributed task platform with fault recovery, automated tests and documented benchmarks.',
   email: 'kaushindarchaudhary1234@gmail.com',
   github: 'https://github.com/kaushaindrakumar',
   linkedin: 'https://www.linkedin.com/in/kaushaindra-k-839601236',
@@ -11,10 +11,10 @@ export const profile = {
   university: 'Dr. A.P.J. Abdul Kalam Technical University',
   years: '2019–2023',
   graduateEducation: {
-    confirmed: false,
+    confirmed: true,
     degree: 'Master of Technology (M.Tech)',
     institution: 'Dr. A.P.J. Abdul Kalam Technical University',
-    years: '2025–2027',
+    years: '2025–2027 (Pursuing)',
     specialization: 'Artificial Intelligence and Machine Learning',
   },
   additionalExperience: [] as { confirmed: boolean; title: string; company: string; date: string; detail: string }[],
@@ -30,13 +30,13 @@ export const currentEmployment = {
   title: 'Full Stack AI Engineer',
   company: 'TechnoGlobe (SRCs Infotech)',
   date: 'April 2026 – Present',
-  detail: 'AI assessment workflows, REST APIs, application integration and candidate reporting.',
+  detail: 'Built Spring Boot and Python APIs for interviews and assessments, implemented performance reporting, and integrated OpenAI and Gemini into conversational assessments. Contributed to AI proctoring and model evaluation for human review.',
 };
 
 export const experience = [
   currentEmployment,
-  { title: 'Full Stack Java Developer', company: 'GrapesCab Pvt Ltd', date: 'October 2025–March 2026', detail: 'Ride booking, driver onboarding, React dashboards and payment workflows.' },
-  { title: 'Java Backend Developer', company: 'Divus E-Commerce Pvt Ltd', date: 'April 2024–September 2025', detail: 'Spring Boot authentication, catalogue, inventory and order services, with JPA persistence and testing.' },
+  { title: 'Full Stack Java Developer', company: 'GrapesCab Pvt. Ltd.', date: 'October 2025–March 2026', detail: 'Built Spring Boot APIs for driver onboarding, ride booking and trip management. Integrated booking and route optimization into React dashboards and contributed to payment processing and transaction logging.' },
+  { title: 'Java Backend Developer', company: 'Divus E-Commerce Pvt. Ltd.', date: 'April 2024–September 2025', detail: 'Built Spring Boot services for authentication, catalogs, inventory and orders on PujaShoppe. Secured customer and admin endpoints, optimized JPA/Hibernate queries and tested business logic with JUnit.' },
   ...profile.additionalExperience.filter(entry => entry.confirmed),
 ];
 
@@ -189,5 +189,5 @@ export const nav = [
   ['Experience', '/#experience'], ['Skills', '/#skills'], ['Education', '/#education'],
   ['Certifications', '/#certifications'], ['Contact', '/contact/'],
 ];
-export const resume: string | undefined = undefined;
+export const resume: string = '/resume/Kaushaindra_Kumar_Software_Engineer_Resume.pdf';
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');

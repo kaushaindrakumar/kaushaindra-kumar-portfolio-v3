@@ -4,11 +4,11 @@ import { Credentials, Education, Experience, Resume, Socials } from '@/component
 import { RoleEvidence } from '@/components/recruiter';
 import { profile, resume } from '@/content/portfolio';
 
-export const metadata = pageMetadata('Recruiter Overview', 'Experience, role-specific skills, engineering evidence and resume.', '/recruiter/');
+export const metadata = pageMetadata('Recruiter Overview & Resume', 'Preview or download Kaushaindra Kumar’s software engineer resume and review his Java full stack, applied AI, and distributed systems experience.', '/recruiter/');
 
 export default function Recruiter() {
   return <>
-    <header className="page-hero"><p className="kicker">Recruiter overview</p><h1>{profile.name}</h1><p>{profile.title} · Java Backend · Full Stack · Applied AI</p><p>{profile.description}</p><div className="actions"><Resume primary />{resume && <a className="button" href={resume}>Preview Resume</a>}<PrintButton /></div></header>
+    <header className="page-hero"><p className="kicker">Recruiter overview</p><h1>{profile.name}</h1><p>{profile.title} · Java Full Stack Developer · Applied AI</p><p>{profile.description}</p><div className="actions"><Resume primary /><a className="button" href={resume}>Preview Resume</a><PrintButton /></div></header>
     <div className="page-body">
       <section className="panel"><h2>Skills and project evidence</h2><RoleEvidence /></section>
       <section><h2>Experience</h2><Experience /></section>

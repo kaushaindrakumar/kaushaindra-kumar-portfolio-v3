@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 
 for (const width of [320, 375, 768, 1024, 1440, 1920]) {
   test('responsive homepage at ' + width + 'px', async ({ page }) => {
@@ -99,21 +101,54 @@ test('current employment matches the public pages, structured data and assistant
   await expect(assistant.getByRole('log')).toContainText(title + ' at ' + company + ' (April 2026 – Present)');
 });
 
-test('unpublished resume has no link and the old PDF returns 404', async ({ page, request }) => {
-  for (const path of ['/', '/recruiter/']) {
-    await page.goto(path);
-    await expect(page.getByRole('link', { name: /resume/i })).toHaveCount(0);
-  }
-  const response = await request.get('/resume/Kaushaindra_Kumar_Resume.pdf');
-  expect(response.status()).toBe(404);
+const resumeFilename = 'Kaushaindra_Kumar_Software_Engineer_Resume.pdf';
+const resumePath = '/resume/' + resumeFilename;
+const resumeHash = '7e3300fc7c26f76603acdd4854a26d9e75bda81087c75aac643c1d9117fc95d8';
+
+test('preview URL serves the approved PDF inline', async ({ request }) => {
+  const response = await request.get(resumePath);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toMatch(/^application\/pdf\b/);
+  expect(response.headers()['content-disposition'] ?? '').not.toMatch(/attachment/i);
+  const body = await response.body();
+  expect(body).toHaveLength(89292);
+  expect(createHash('sha256').update(body).digest('hex')).toBe(resumeHash);
 });
+
+for (const width of [375, 1440]) {
+  test('resume preview and downloads at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/', '/about/', '/recruiter/']) {
+      await page.goto(path);
+      const link = page.getByRole('main').getByRole('link', { name: 'Download Resume' });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', resumePath);
+      await expect(link).toHaveAttribute('download', '');
+    }
+    const preview = page.getByRole('link', { name: 'Preview Resume' });
+    await expect(preview).toBeVisible();
+    await expect(preview).toHaveAttribute('href', resumePath);
+    expect(await preview.getAttribute('download')).toBeNull();
+
+    const downloadLink = page.getByRole('main').getByRole('link', { name: 'Download Resume' });
+    const [download] = await Promise.all([page.waitForEvent('download'), downloadLink.click()]);
+    expect(download.suggestedFilename()).toBe(resumeFilename);
+    expect(createHash('sha256').update(await readFile(await download.path())).digest('hex')).toBe(resumeHash);
+
+    const [response] = await Promise.all([
+      page.waitForResponse(response => new URL(response.url()).pathname === resumePath),
+      preview.click(),
+    ]);
+    expect(response.ok()).toBe(true);
+  });
+}
 test('education and verified credentials are consistent on mobile and in the assistant', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 });
   for (const path of ['/', '/recruiter/']) {
     await page.goto(path);
     const degrees = page.getByRole('heading', { name: /of Technology/ });
-    await expect(degrees).toHaveText(['Bachelor of Technology (B.Tech)']);
-    await expect(page.getByText('Artificial Intelligence and Machine Learning', { exact: false })).toHaveCount(0);
+    await expect(degrees).toHaveText(['Master of Technology (M.Tech)', 'Bachelor of Technology (B.Tech)']);
+    await expect(page.getByText(/Artificial Intelligence and Machine Learning/)).toContainText('2025–2027 (Pursuing)');
     const links = page.getByRole('link', { name: 'View Credential' });
     await expect(links).toHaveCount(2);
     await expect(links.first()).toHaveAttribute('href', /E42Q1TX43S1J$/);
@@ -126,7 +161,7 @@ test('education and verified credentials are consistent on mobile and in the ass
   await question.fill('What is your M.Tech specialization?');
   await question.press('Enter');
   await expect(assistant.getByRole('log')).toContainText('Bachelor of Technology (B.Tech)');
-  await expect(assistant.getByRole('log')).not.toContainText('Master of Technology');
+  await expect(assistant.getByRole('log')).toContainText('Artificial Intelligence and Machine Learning');
   await question.fill('What certifications do you have?');
   await question.press('Enter');
   await expect(assistant.getByRole('log')).toContainText('Howard University');
