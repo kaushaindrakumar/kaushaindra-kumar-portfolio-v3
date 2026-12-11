@@ -79,6 +79,26 @@ test('contact validation and unknown route', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 });
 
+test('current employment matches the public pages, structured data and assistant', async ({ page }) => {
+  const company = 'TechnoGlobe (SRCs Infotech)';
+  const title = 'Full Stack AI Engineer';
+  for (const path of ['/', '/about/', '/recruiter/']) {
+    await page.goto(path);
+    const job = page.locator('.timeline article').filter({ has: page.getByRole('heading', { name: title, exact: true }) });
+    await expect(job.getByText(company, { exact: true })).toBeVisible();
+    await expect(job.getByText('April 2026 – Present', { exact: true })).toBeVisible();
+  }
+
+  await page.goto('/');
+  const schema = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
+  expect(schema.mainEntity.jobTitle).toBe(title);
+  expect(schema.mainEntity.worksFor).toEqual({ '@type': 'Organization', name: company });
+  await page.getByRole('button', { name: 'Ask Kaushaindra' }).click();
+  const assistant = page.getByRole('dialog', { name: 'Ask Kaushaindra' });
+  await assistant.getByRole('button', { name: 'What is your work experience?' }).click();
+  await expect(assistant.getByRole('log')).toContainText(title + ' at ' + company + ' (April 2026 – Present)');
+});
+
 test('unpublished resume has no link and the old PDF returns 404', async ({ page, request }) => {
   for (const path of ['/', '/recruiter/']) {
     await page.goto(path);

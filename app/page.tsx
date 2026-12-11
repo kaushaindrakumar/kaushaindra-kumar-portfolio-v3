@@ -3,7 +3,7 @@ import { ArrowRight, Braces, CircuitBoard, Code2, FlaskConical, Layers3, ShieldC
 import portrait from '../public/assets/portrait.webp';
 import { Credentials, Education, Experience, Resume, Skills, Socials, Stack } from '@/components/primitives';
 import { Showcase } from '@/components/showcase';
-import { profile, siteUrl } from '@/content/portfolio';
+import { currentEmployment, profile, siteUrl } from '@/content/portfolio';
 
 export const metadata = { ...(siteUrl && { alternates: { canonical: '/' } }) };
 const highlights = [
@@ -16,7 +16,18 @@ const highlights = [
 ] as const;
 
 export default function Home() {
-  const schema = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: siteUrl, mainEntity: { '@type': 'Person', name: profile.name, jobTitle: profile.title, sameAs: [profile.github, profile.linkedin] } };
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: siteUrl,
+    mainEntity: {
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: currentEmployment.title,
+      worksFor: { '@type': 'Organization', name: currentEmployment.company },
+      sameAs: [profile.github, profile.linkedin],
+    },
+  };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
     <section className="hero" id="home">

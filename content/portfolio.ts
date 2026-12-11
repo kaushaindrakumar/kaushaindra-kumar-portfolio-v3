@@ -26,8 +26,15 @@ export const education = [
   { degree: profile.education, specialization: profile.specialization, institution: profile.university, years: profile.years },
 ];
 
+export const currentEmployment = {
+  title: 'Full Stack AI Engineer',
+  company: 'TechnoGlobe (SRCs Infotech)',
+  date: 'April 2026 – Present',
+  detail: 'AI assessment workflows, REST APIs, application integration and candidate reporting.',
+};
+
 export const experience = [
-  { title: 'Full Stack AI Engineer', company: 'TechnoGlobe (SRCs Infotech — Authorized Partner)', date: 'April 2026–Present', detail: 'AI assessment workflows, REST APIs, application integration and candidate reporting.' },
+  currentEmployment,
   { title: 'Full Stack Java Developer', company: 'GrapesCab Pvt Ltd', date: 'October 2025–March 2026', detail: 'Ride booking, driver onboarding, React dashboards and payment workflows.' },
   { title: 'Java Backend Developer', company: 'Divus E-Commerce Pvt Ltd', date: 'April 2024–September 2025', detail: 'Spring Boot authentication, catalogue, inventory and order services, with JPA persistence and testing.' },
   ...profile.additionalExperience.filter(entry => entry.confirmed),
