@@ -10,7 +10,14 @@ for (const width of [320, 375, 768, 1024, 1440, 1920]) {
     await page.goto('/');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Kaushaindra');
     await expect(page.getByRole('img', { name: /mustard jacket/ })).toBeVisible();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const { scrollWidth, overflowing } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      overflowing: Array.from(document.querySelectorAll('body *'))
+        .filter(element => element.getBoundingClientRect().right > innerWidth + 1)
+        .slice(0, 10)
+        .map(element => element.tagName + '.' + Array.from(element.classList).join('.')),
+    }));
+    expect(scrollWidth, 'Overflowing elements: ' + overflowing.join(', ')).toBeLessThanOrEqual(width);
     if (width <= 980) {
       await page.getByRole('button', { name: 'Open navigation' }).click();
       await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByText('Projects')).toBeVisible();

@@ -211,7 +211,7 @@ input, textarea, select { width: 100%; min-width: 0; color: var(--text); backgro
   .toc ol { columns: 2; }
 }
 @media (max-width: 490px) {
-  .wrap { width: calc(100% - 28px); }
+  .wrap { width: calc(100% - 28px); overflow-wrap: anywhere; }
   .header-row { min-height: 61px; }
   .header-resume { display: none; }
   .site-header nav .mobile-resume { display: inline; }
@@ -223,6 +223,9 @@ input, textarea, select { width: 100%; min-width: 0; color: var(--text); backgro
   .project-grid, .skillgrid, .timeline article { grid-template-columns: minmax(0,1fr); }
   .benchmark dl, .architecture-stages { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .portrait, .panel { border-radius: 12px; }
+}
+@media (max-width: 340px) {
+  .hero h1 { font-size: clamp(2.5rem, 13.5vw, 3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
